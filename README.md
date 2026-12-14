@@ -41,6 +41,10 @@ The config file is a shell script and gates are shell commands, so only run a co
 
 `node checks/site-checks.mjs <folder>` reports missing title, description or `alt`, pages without exactly one `<h1>`, broken local links and images, identical duplicate images and pages over 1500 KB (`--max-page-kb`). It reads HTML with patterns, not a full parser.
 
+## Screen review
+
+`node checks/screens.mjs review https://example.com/ https://example.com/about/` takes phone and desktop screenshots with your installed Chrome or Edge and writes `review/index.html` with a blur switch for a squint test. A person still has to look. The phone shot is 500 px wide, the narrowest window headless Chrome allows.
+
 ## Limits
 
 - Your user must be able to create and rename folders next to the live folder.
