@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
 import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -14,7 +15,8 @@ const run = (cwd, ...args) => execFileSync(bash, [script, ...args], { cwd, encod
 const unix = p => process.platform === 'win32' ? p.replace(/\\/g, '/').replace(/^([A-Za-z]):/, (m, d) => `/${d.toLowerCase()}`) : p;
 
 test('deploy, gate block, preserve, prune and rollback against a local target', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'sd'));
+  // .native expands Windows short names such as RUNNER~1, which the script rejects.
+  const dir = realpathSync.native(await mkdtemp(join(tmpdir(), 'sd')));
   const live = join(dir, 'www', 'public'), page = () => readFile(join(live, 'index.html'), 'utf8');
   const build = text => writeFile(join(dir, 'dist', 'index.html'), text);
   const conf = gate => writeFile(join(dir, 'deploy.conf'),
