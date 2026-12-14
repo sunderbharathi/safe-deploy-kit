@@ -1,0 +1,2 @@
+{ "name": "safe-deploy-kit", "version": "0.1.0", "type": "module", "license": "MIT", "private": true,
+  "engines": { "node": ">=20" }, "scripts": { "test": "node --test" } }
